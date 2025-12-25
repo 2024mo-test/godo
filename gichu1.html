@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <title>고도육성법령 기출문제</title>
+    <!-- 구글 폰트 추가 -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- 부트스트랩 CSS 추가 -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 부트스트랩 JS 및 제이쿼리 추가 -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap');
+
+        * {
+            font-family: "Gowun Dodum", sans-serif;
+            color: black;
+        }
+
+        body {
+            background-color: #e0e0e0;
+            /* 전체 배경 명암 처리 */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding-top: 20px;
+        }
+
+        /* 전체 컨테이너 */
+        .container {
+            width: 25cm;
+            /* 전체 시험지 크기 */
+            background-color: white;
+            /* 시험지 영역을 화이트로 */
+            margin: 0 auto;
+            /* 중앙 정렬 */
+            padding: 50px;
+            box-sizing: border-box;
+            margin-bottom: 30px;
+        }
+
+        /* 페이지 하단의 이전/다음 버튼 */
+        .footer {
+            position: absolute;
+            bottom: -60px;
+            /* 문제지 박스 외곽 경계선 아래에 위치 */
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 10px;
+            /* 버튼과 좌우 화면 끝 사이 간격 */
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            width: auto;
+            /* 버튼의 너비가 경계선을 넘지 않게 자동으로 조정 */
+        }
+
+        /* 헤드 영역 */
+        .header {
+            width: 100%;
+            max-width: 24cm;
+            /* 18cm로 고정된 시험지 폭 */
+            height: 50px;
+            border: 2px solid black;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 8px;
+            /* 상단 패딩 */
+
+            box-sizing: border-box;
+            background-color: rgba(220, 220, 220, 0.5);
+            /* 약한 회색 배경 */
+            line-height: 50px;
+        }
+
+        .left-header {
+            padding-left: 20px;
+            /* 좌측 텍스트를 안으로 넣음 */
+        }
+
+        .right-header {
+            padding-right: 40px;
+            /* 우측 텍스트를 안으로 넣음 */
+        }
+
+        /* 문제 영역의 좌우 배치 대신 위아래 배치 */
+        .problem-area {
+            width: 22cm;
+            border: none;
+            /* 외곽 경계선 제거 */
+            padding: 40px;
+            box-sizing: border-box;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            /* 세로 방향으로 배치 */
+            position: relative;
+            font-size: 17px !important;
+        }
+
+        /* 문제 영역에 임시 배경 컬러 추가 */
+        .question {
+            margin-bottom: 23px !important;
+            /* 질문지와 질문지 사이 간격 줄이기 */
+            padding: 5px;
+            background-color: transparent;
+            /* 문제 내부는 흰색으로 강조 */
+
+            box-sizing: border-box;
+        }
+
+        /* 질문 텍스트 줄바꿈 설정 */
+        .question p {
+            margin: 8px;
+            /* 질문지와 답지 사이 간격 줄이기 */
+            text-indent: -1em;
+            /* 질문 번호 바로 아래에서 시작되지 않도록 */
+            padding-left: 0.5em;
+            /* 첫 줄 이후 줄 시작을 동일하게 맞춤 */
+        }
+
+        .choices {
+            margin-top: 0px !important;
+            /* 질문지와 답지 사이 간격을 줄이기 */
+        }
+
+        /* 선택지 텍스트 줄바꿈 설정 */
+        .choices .choice {
+            text-indent: -1.5em;
+            /* 선택지 번호 바로 아래에서 줄이 시작되지 않도록 */
+            padding-left: 2em;
+            /* 첫 줄 이후 줄 시작을 동일하게 맞춤 */
+            margin-bottom: 5px;
+        }
+
+        /* 선택지 버튼 활성화 */
+        .choice-button {
+            width: 30px;
+            /* 선택지 버튼의 넓이 */
+            height: 30px;
+            /* 선택지 버튼의 높이 */
+            line-height: 30px;
+            /* 텍스트를 중앙에 배치 */
+            text-align: center;
+            /* 텍스트 중앙 정렬 */
+            border-radius: 50%;
+            /* 둥근 버튼 */
+            padding: 0;
+            /* 추가 여백 없음 */
+            margin-right: 5px;
+            /* 선택지 텍스트와의 간격 */
+            cursor: pointer;
+            box-sizing: border-box;
+            /* 테두리와 내부 여백을 포함한 크기 정의 */
+            position: relative;
+            /* ✔ 표시 위치 기준 */
+        }
+
+        .choice-button.selected::after {
+            content: 'V';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -45%);
+            /* 중심에서 약간 위 */
+            font-size: 19px;
+            font-weight: bold;
+
+            pointer-events: none;
+        }
+
+        .choice-button.selected.correct::after {
+            color: black;
+        }
+
+        /* 오답인 경우 (빨강) */
+        .choice-button.selected.incorrect::after {
+            color: red;
+        }
+
+        /* 버튼에 마우스를 올렸을 때 투명한 원형 실선 유지 */
+        .choice-button:hover {
+            border-color: transparent;
+            /* 여전히 투명 */
+        }
+
+        .choices-horizontal {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            /* 줄바꿈 허용 (선택사항); 2유형 */
+            gap: 10px;
+        }
+
+        .choices-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px 20px;
+            /* 세로(위 아래 간격) 10px, 가로(좌우 간격) 30px 간격 ; 3유형 */
+        }
+
+        .choices.two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            column-gap: 10px;
+            /* 가로 간격 */
+            row-gap: 0px;
+            /* 👉 세로 간격 (1열과 2열 사이) */
+
+        }
+
+        .choices.two-columns .choice {
+            width: 48%;
+            box-sizing: border-box;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 13cm;
+            /* 가로 13cm */
+            height: 7cm;
+            /* 세로 7cm */
+            border-radius: 10px;
+            /* 각 모서리 레디우스 10px */
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            /* 상단 약한 명암 처리 */
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            /* 좌우 정렬 */
+            align-items: center;
+            /* 내용 수직 중앙 정렬 */
+            font-size: 20px;
+            /* 상단 폰트 크기 */
+            font-weight: bold;
+            padding-bottom: 10px;
+            border-bottom: 1px solid lightgray;
+            /* 상단 구분선 */
+            height: 40px;
+            /* 상단의 높이 고정 */
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            /* 확인 버튼 우측 정렬 */
+            border-top: none;
+            /* 보이지 않게 투명 처리 */
+        }
+
+        .modal-body {
+            padding: 6px;
+            font-size: 16px;
+            /* 텍스트 폰트 크기 */
+            line-height: 1.5;
+            /* 줄 간격 설정 */
+        }
+
+        button.confirm-button {
+            width: 50px;
+            /* 버튼의 너비 */
+            height: 30px;
+            /* 버튼의 높이 */
+            padding: 3px 3px;
+            /* 내부 여백 조정 */
+            margin: 0;
+            /* 외부 여백 제거 */
+            line-height: normal;
+            /* 텍스트가 중앙에 위치하도록 */
+            border-radius: 10px;
+            /* 모서리 둥글게 */
+            background-color: rgb(161, 160, 160);
+            /* 버튼 배경색 (녹색) */
+            color: white;
+            /* 버튼 글씨색 */
+            font-size: 16px;
+            /* 폰트 크기 */
+            border: none;
+            /* 테두리 제거 */
+            cursor: pointer;
+            /* 커서 모양 변경 */
+        }
+
+        button.confirm-button:hover {
+            background-color: #45a049;
+            /* 마우스 오버 시 버튼 색상 */
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        function handleChoiceClick(element, isCorrect, modalId) {
+            const questionBox = element.closest('.question'); // 해당 문제 영역
+            const buttons = questionBox.querySelectorAll('.choice-button');
+
+            // 기존 선택 해제 및 클래스 제거
+            buttons.forEach(btn => {
+                btn.classList.remove('selected', 'correct', 'incorrect');
+            });
+
+            // 새 선택 적용
+            element.classList.add('selected');
+            if (isCorrect) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('incorrect');
+            }
+
+            // 정오답 처리
+            const answerText = document.getElementById(modalId).querySelector('#answerText');
+            answerText.textContent = isCorrect ? '정답입니다!' : '오답입니다.';
+            document.getElementById(modalId).style.display = "block";
+        }
+    </script>
+    <script>
+        function openAnswerModal(isCorrect, modalId) {
+            // 정답 여부 설정
+            const answerText = document.getElementById(modalId).querySelector('#answerText');
+            answerText.textContent = isCorrect ? '정답입니다!' : '오답입니다.';
+
+            // 모달창 열기
+            document.getElementById(modalId).style.display = "block";
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+        }
+    </script>
+    <script>
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+        });
+        document.addEventListener('selectstart', function (e) {
+            e.preventDefault();
+        });
+    </script>
+
+</head>
+
+<body>
+
+    <!-- 전체 컨테이너 -->
+    <div class="container">
+        <!-- 헤드 영역 -->
+        <div class="header">
+            <div class="left-header">
+                <h1 style="font-size: 24px; font-weight: 550; line-height: normal;">고도육성법령
+                </h1>
+                <!-- 수동 입력 -->
+            </div>
+            <div class="right-header">
+                <h3 style="font-size: 20px; line-height: normal;"> 2015 ~ 2025 기출 문제 ( 2025. 08 ) </h3> <!-- 수동 입력 -->
+            </div>
+        </div>
+        <!-- 문제 영역 -->
+        <div class="problem-area">
+            <!-- 좌측 문제 칸 -->
+            <div class="left-column">
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>1. 고도 보존 및 육성에 관한 특별법상 용어와 그 정의가 옳게 연결된 것은? (23 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal1')">①</span>
+                            “고도”- 과거 우리 민족의 정치ㆍ문화의 중심지로서 역사상 중요한 의미를 지닌 서울ㆍ경주ㆍ부여ㆍ공주ㆍ전주, 그 밖에 대통령령으로 정하는 지역
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal1')">②</span>
+                            “고도의 역사문화환경”- 고도의 생성ㆍ발전 과정의 배경이 되는 자연환경과 역사적 의의를 갖는 유형ㆍ무형의 문화유산 등 고도를 구성하고 있는 일체의 요소
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal1')">③</span>
+                            “고도보존육성사업”- 고도보존육성기본계획에 따라 지정지구에 거주하는 주민의 생활환경을 개선하고 복리를 증진하기 위하여 시행하는 사업
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal1')">④</span>
+                            “주민지원사업”- 고도보존육성기본계획에 따라 고도의 역사문화환경을 보존ㆍ육성하기 위하여 시행하는 사업
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal1" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal1')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 제2조 제2호 <br> 2. “고도의 역사문화환경”이란 고도의 생성ㆍ발전 과정의 배경이 되는
+                                자연환경과 역사적 의의를 갖는 유형ㆍ무형의 문화유산 등 고도를 구성하고 있는 모든 요소를 말한다.</p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>2. 고도 보존 및 육성에 관한 특별법령상 고도보존육성중앙심의위원회에 관한 설명으로 옳은 것은? <br> (17 기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal2')">①</span>
+                            고도보존육성중앙심의위원회의 위원장이 부득이한 사유로 그 직무를 수행할 수 없을 때에는 문화체육관광부장관이 지명하는 고위공무원단에 속하는 공무원인 부위원장이 그 직무를
+                            대행한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal2')">②</span>
+                            공무원이 아닌 위원의 임기는 3년으로 하며, 연임할 수 없다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal2')">③</span>
+                            고도보존육성중앙심의위원회의 회의는 재적위원 3명이 요구하면 위원장이 소집한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal2')">④</span>
+                            공무원인 위원이 부득이한 사유로 회의에 출석하지 못하는 경우에는 그 바로 하위직위에 있는 공무원이 대리로 출석하여 그 직무를 대행할 수 있다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal2" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal2')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 시행령 제6조 제4항 <br> ④ 공무원인 위원이 부득이한 사유로 회의에 출석하지 못하는
+                                경우에는 그 바로 하위직위에 있는 공무원이 대리로 출석하여 그 직무를 대행할 수 있다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>3. 고도 보존 및 육성에 관한 특별법령상 고도보존육성지역심의위원회의 심의사항으로 옳은 것은? <br> (16 기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal3')">①</span>
+                            고도보존육성시행계획에 관한 사항
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal3')">②</span>
+                            지구의 지정ㆍ해제 또는 변경에 관한 사항
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal3')">③</span>
+                            사업시행자 지정에 관한 사항
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal3')">④</span>
+                            고도의 지정에 관한 사항
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal3" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal3')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 제5조의2 제1항 <br> (고도보존육성지역심의위원회) ① 고도의 보존ㆍ육성에 관한 다음 각
+                                호의 사항을 심의하기 위하여 해당 특별자치시ㆍ특별자치도 또는 시ㆍ군ㆍ구(자치구를 말한다. 이하 같다)에 고도보존육성지역심의위원회(이하 “지역심의위원회”라
+                                한다)를 둔다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>4. 고도 보존 및 육성에 관한 특별법령상 고도로 지정할 것을 검토할 필요가 있는 지역에 대한 타당성조사에 포함하여야 하는 사항에 해당하지 않는 것은? (18 기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal4')">①</span>
+                            국가유산의 현황
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal4')">②</span>
+                            인구, 자연환경 등 지역적 특성
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal4')">③</span>
+                            지질, 환경 및 경관 등에 관한 사항
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal4')">④</span>
+                            해당 지역의 역사적ㆍ학술적 중요성
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal4" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal4')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 시행령 제11조 <br> (타당성조사) ① 법 제6조제1항에 따른 타당성조사에는 고도로
+                                지정하는 것을 검토할 필요가 있다고 인정되는 지역에 대한 다음 각 호의 사항이 포함되어야 한다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>5. 고도 보존 및 육성에 관한 특별법령상 고도보존육성기본계획을 수립ㆍ변경하여야 하는 지역에 대한 기초조사를 하는 경우 기초조사에 포함되어야 하는 사항이 아닌 것은? (16
+                        기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal5')">①</span>
+                            국가유산의 분포 예상지역 현황
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal5')">②</span> 문화산업 및 관광산업 현황
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal5')">③</span>
+                            지질, 환경 및 경관 등에 관한 사항
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal5')">④</span>
+                            국가유산(보호구역을 포함한다)의 현황
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal5" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal5')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 시행령 제11조의2 제1항 <br> (기초조사) ① 법 제6조제2항에 따른 기초조사에는
+                                고도보존육성기본계획을 수립ㆍ변경하여야 하는 지역에 대한 다음 각 호의 사항이 포함되어야 한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>6. 고도 보존 및 육성에 관한 특별법령상 고도보존육성중앙심의위원회(이하 ‘중앙심의위원회’라고 함)의 심의사항에 관한 설명으로 옳지 않은 것을 모두 고른 것은? (22 기출)
+                    </p>
+                    <!-- 보기 박스 -->
+                    <div class="example-box"
+                        style="margin-top: 10px; margin-bottom: 30px; padding: 10px; padding-left: 30px; background-color: #f4f4f4; border-radius: 5px; text-align: justify;">
+                        <p>ㄱ. 국가유산청장이 고도 지정의 타당성조사 결과에 따라 고도로 지정하기 위해서는 중앙심의위원회의 심의 절차를 거쳐야 한다.</p>
+                        <p>ㄴ. 보존육성사업 및 주민지원사업은 기본계획의 승인을 받은 지방자치단체의 장 또는 해당 지방자치단체의 장이 국가유산청장과의 협의와 중앙심의위원회의 심의를 거쳐
+                            사업시행자로 지정하는 자가 시행한다.</p>
+                        <p>ㄷ. 보존육성사업 등 사업시행자는 기본계획에 따라 관할 시․도지사와 협의하고 중앙심의위원회의 심의를 거쳐 고도보존육성시행계획을 수립한 후 국가유산청장의 승인을 받아야
+                            한다.</p>
+                        <p>ㄹ. 보존육성지구 안에서 택지의 조성을 하려는 자는 중앙심의위원회의 심의를 거쳐 해당 구청장의 허가를 받아야 한다.</p>
+                    </div>
+                    <div class="choices choices-horizontal" style="margin-top: 50px;">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal6')">①</span>
+                            ㄱ, ㄴ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal6')">②</span>
+                            ㄷ, ㄹ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal6')">③</span>
+                            ㄱ, ㄴ, ㄷ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal6')">④</span>
+                            ㄴ, ㄷ, ㄹ
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal6" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal6')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 제7조 제1항 <br> (고도의 지정 등) ① 국가유산청장이 제6조제1항에 따른 타당성조사
+                                결과에 따라 고도로 지정하기 위해서는 중앙심의위원회의 심의 절차를 거쳐야 한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>7. 고도 보존 및 육성에 관한 특별법령상 고도의 지정 등에 관한 설명으로 옳지 않은 것은? (25 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal7')">①</span>
+                            시장ㆍ군수ㆍ구청장은 고도로 지정하는 것을 검토할 필요가 있는 지역에 대하여 타당성조사를 할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal7')">②</span>
+                            고도의 지정을 위한 타당성조사에는 고도로 지정하는 것을 검토할 필요가 있다고 인정되는 지역의 경관에 관한 사항이 포함되어야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal7')">③</span>
+                            특정 시기의 경제의 중심지는 고도의 지정기준 중 중요한 요소이다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal7')">④</span> 시장ㆍ군수ㆍ구청장이 고도의 지정을
+                            요청하기 위해서는 법령이 정하는 서류를 갖추어 시ㆍ도지사를 거쳐 해당 서류를 국가유산청장에게 제출해야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal7" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal7')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 시행령 제12조 제1항 <br> (고도의 지정 기준 등) ① 법 제7조제1항에 따른 고도의
+                                지정 기준은 다음 각 호와 같다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>8. 고도보존 및 육성에 관한 특별법령상 고도의 지정을 요청하는 경우 국가유산청장에게 제출하는 서류에 관한 설명으로 옳지 않은 것은? (19 기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal8')">①</span>
+                            시장ㆍ군수ㆍ구청장이 고도의 지정을 요청하려는 경우에는 시ㆍ도지사를 거쳐 해당 서류를 국가유산청장에게 제출하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal8')">②</span>
+                            고도의 지정을 요청하는 경우에는 지역주민 등의 의견 수렴 결과를 적은 서류가 포함되어야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal8')">③</span>
+                            고도 지정 요청지역에 대한 보존ㆍ육성 계획서를 제출해야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal8')">④</span>
+                            시ㆍ도지사가 고도의 지정을 요청하는 경우에는 해당 시장ㆍ군수ㆍ구청장과의 협의 결과를 적은 서류를 제출하여야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal8" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal8')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 시행령 제12조 제2항 제4호 <br> 4. 해당 시장ㆍ군수ㆍ구청장의 의견 청취 결과를 적은
+                                서류(시ㆍ도지사만 해당한다)
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>9. 고도 보존 및 육성에 관한 특별법령상 고도의 지정 등에 관한 설명으로 옳지 않은 것은? (23 기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this,  true, 'answerModal9')">①</span>
+                            시ㆍ도지사가 국가유산청장에게 고도의 지정을 요청하는 경우 고도보존육성지역심의위원회의 심의 절차를 거쳐야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal9')">②</span>
+                            국가유산청장이 고도를 지정하기 위해서는 고도보존육성중앙심의위원회의 심의 절차를 거쳐야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal9')">③</span>
+                            국가유산청장은 고도를 지정하는 경우 해당 고도의 주민과 관계 전문가등으로부터 의견을 들어야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal9')">④</span>
+                            국가유산청장은 고도를 지정하면 5년 단위의 고도보존육성기본계획을 수립하여야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal9" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal9')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 제7조 제2항 <br> ② 시ㆍ도지사, 특별자치시장ㆍ특별자치도지사 또는 시장ㆍ군수ㆍ구청장은
+                                국가유산청장에게 고도의 지정을 요청할 수 있다. 이 경우 시장ㆍ군수ㆍ구청장은 고도의 지정을 요청하기 전에 관할 시ㆍ도지사와 협의하여야 하고, 시ㆍ도지사는
+                                고도의 지정을 요청하기 전에 해당 시장ㆍ군수ㆍ구청장의 의견을 들어야 한다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>10. 고도 보존 및 육성에 관한 특별법령상 고도의 지정에 관한 설명으로 옳지 않은 것은? (20 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal10')">①</span>
+                            국가유산청장이 타당성조사 결과에 따라 고도로 지정하기 위해서는 중앙심의위원회의 심의 절차를 거쳐야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal10')">②</span>
+                            시장ㆍ군수ㆍ구청장은 고도보존육성기본계획을 수립ㆍ변경하여야 하는 지역에 대하여 기초조사를 할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal10')">③</span>
+                            고도보존육성기본계획은 해당 시장ㆍ군수ㆍ구청장이 관할 시ㆍ도지사와 협의하여 수립한 후 관할 시ㆍ도지사를 거쳐 국가유산청장의 승인을 받아야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal10')">④</span>
+                            고도보존육성사업의 사업시행자가 고도보존육성시행계획을 수립하려면 고도보존육성지역심의위원회의 심의를 거쳐야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal10" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal10')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 제8조 제1항 <br> (고도보존육성기본계획의 수립 등) ① 국가유산청장은 고도를 지정하면
+                                5년 단위의 고도보존육성기본계획(이하 “기본계획”이라 한다)을 수립하여야 한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>11. 고도 보존 및 육성에 관한 특별법령상 고도의 지정 등에 관한 설명으로 옳지 않은 것은? (21 기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal11')">①</span>
+                            고도로 지정하는 것을 검토할 필요가 있는 지역에 대한 타당성조사는 시장ㆍ군수ㆍ구청장도 할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal11')">②</span>
+                            시ㆍ도지사는 해당 시장ㆍ군수ㆍ구청장의 의견을 들은 후 국가유산청장에게 고도의 지정을 요청할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal11')">③</span>
+                            고도를 지정하는 경우에는 해당 고도의 주민뿐만 아니라 전문가의 의견을 들어야한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal11')">④</span> 고도가 지정되면, 해당
+                            특별자치시장ㆍ특별자치도지사는 고도보존육성기본계획을 수립하여 문화재청장의 승인을 받아야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal11" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal11')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 제8조 제1항 <br> (고도보존육성기본계획의 수립 등) ① 국가유산청장은 고도를 지정하면
+                                5년 단위의 고도보존육성기본계획(이하 “기본계획”이라 한다)을 수립하여야 한다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>12. 고도 보존 및 육성에 관한 특별법령상 고도보존육성기본계획에 포함되어야 하는 사항에 해당하지 않는 것은? (18 기출)</p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal12')">①</span>
+                            보존육성사업 및 주민지원사업을 위한 재원확보에 관한 사항
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal12')">②</span> 국가유산의 분포 예상지역현황에 관한 사항
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal12')">③</span> 고도의 역사문화환경 보존ㆍ육성에 관한
+                            사항
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal12')">④</span> 고도의 홍보 및 국제교류에 관한 사항
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal12" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal12')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 제8조 제2항 <br> ② 기본계획에는 다음 각 호의 사항이 포함되어야 한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>13. 고도 보존 및 육성에 관한 특별법령상 보존육성지구 안에서 허가를 받아야 하는 행위의 유형이 아닌 것은? (20 기출)
+                    </p>
+                    <div class="choices two-columns">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal13')">①</span>
+                            건축물의 용도변경
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal13')">②</span>
+                            택지의 조성
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal13')">③</span>
+                            수목을 심는 행위
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal13')">④</span>
+                            도로의 신설
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal13" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal13')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 제11조 제3항 제1호 <br> ③ 보존육성지구 안에서 다음 각 호의 어느 하나에 해당하는
+                                행위를 하려는 자는 대통령령으로 정하는 바에 따라 지역심의위원회의 심의를 거쳐 해당 특별자치시장ㆍ특별자치도지사 또는 시장ㆍ군수ㆍ구청장의 허가를 받아야 한다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>14. 고도 보존 및 육성에 관한 특별법령상 고도의 역사문화환경 보존ㆍ육성에 영향을 미치는 역사문화환경 보존육성지구에서의 행위로서 해당 특별자치시장ㆍ특별자치도지사 또는 시장ㆍ군수ㆍ구청장의 허가를 받아야 할 수 있는 행위는? (21 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal14')">①</span>
+                            토지 및 수면의 매립 등 지형을 변경시키는 행위
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal14')">②</span> 소음ㆍ진동을 유발하는 행위
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal14')">③</span> 오수ㆍ분뇨ㆍ폐수 등을 살포하는 행위
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal14')">④</span> 옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률 시행령 제4조제1항 각
+호의 광고물을 설치하는 행위
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal14" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal14')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 시행령 제19조 <br> (고도의 역사문화환경 보존ㆍ육성에 영향을 미치는 행위) 법 제11조제3항제5호에서 “대통령령으로 정하는 행위”란 제18조제1호 및 제2호에 해당하는 행위를 말한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>15. 고도 보존 및 육성에 관한 특별법령상 역사문화환경 보존육성지구 안에서의 행위로서 허가권자의 허가를 받아야 하는 것은? (24 기출)
+                    </p>
+                    <div class="choices two-columns">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal15')">①</span>
+                            토지의 개간
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, false, 'answerModal15')">②</span>
+                            도로의 포장
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal15')">③</span>
+                            토석류의 적치(積置)
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal15')">④</span>
+                            건축물의 용도 변경
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal15" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal15')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 제11조  제3항 <br> ③ 보존육성지구 안에서 다음 각 호의 어느 하나에 해당하는 행위를 하려는 자는 대통령령으로 정하는 바에 따라 지역심의위원회의 심의를 거쳐 해당 특별자치시장ㆍ특별자치도지사 또는 시장ㆍ군수ㆍ구청장의 허가를 받아야 한다. 
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>                
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>16. 고도 보존 및 육성에 관한 특별법령상 역사문화환경 보존육성지구에서 고도보존육성지역심의위원회의 심의를 거치지 아니하고 허가될 수 있는 경미한 행위에 해당하는 것은? (22 기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal16')">①</span>
+                            건축물을 층수의 변경 없이 바닥면적 합계가 80제곱미터가 되도록 개축하는 행위
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal16')">②</span>
+                            총350제곱미터의 범위에서 수목을 벌채하는 행위
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal16')">③</span>
+                            보존육성지구 지정 당시의 바닥면적 합계가 90제곱미터인 건축물을 층수의 변경 없이 바닥면적 합계의 25퍼센트가 되도록 처음 증축하는 행위
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal16')">④</span>
+                            도로의 폭이 7미터가 되도록 도로를 확장하는 행위
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal16" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal16')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 시행령 제19조의2 <br> (역사문화환경 보존육성지구에서의 경미한 행위) 법 제11조제4항에 따라 특별자치시장ㆍ특별자치도지사 또는 시장ㆍ군수ㆍ구청장이 법 제5조의2제1항에 따른 고도보존육성지역심의위원회의 심의를 거치지 않고 허가할 수 있는 경미한 행위는 다음 각 호의 어느 하나에 해당하는 행위로 한다. 
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>17. 고도 보존 및 육성에 관한 특별법령상 보존육성지구 안에서 허가를 받지 않고 할 수 있는 행위는?  <br> (17 기출)
+                    </p>
+                    <div class="choices two-columns">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal17')">①</span>
+                            건축물의 신축
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal17')">②</span>
+                            고사(枯死)한 수목의 벌채
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal17')">③</span>
+                            택지의 조성
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal17')">④</span>
+                            토석류의 채취
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal17" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal17')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 시행령 제20조 <br> (허가를 받지 아니하고 할 수 있는 행위) 법 제11조제5항에서 “대통령령으로 정하는 행위”란 다음 각 호의 어느 하나에 해당하는 행위를 말한다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>                
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>18. 고도 보존 및 육성에 관한 특별법령상 보존육성지구에서 특별자치시장ㆍ특별자치도지사 또는 시장ㆍ군수ㆍ구청장의 허가를 받지 아니하고 할 수 있는 행위로 옳은 것은? (19 기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal18')">①</span>
+                            건조물의 외부형태를 변경시키지 아니하는 내부시설의 개ㆍ보수 행위
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal18')">②</span>
+                            총330제곱미터를 초과하지 아니하는 범위에서 수목을 심거나 벌채하는 행위
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal18')">③</span>
+                            병충해 방제 또는 수목의 생육을 위하여 벌채나 간벌하는 행위
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal18')">④</span>
+                            도로의 폭이 6미터를 초과하지 아니하는 범위에서 도로를 확장하는 행위
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal18" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal18')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 시행령 제20조 <br> (허가를 받지 아니하고 할 수 있는 행위) 법 제11조제5항에서 “대통령령으로 정하는 행위”란 다음 각 호의 어느 하나에 해당하는 행위를 말한다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>19. 고도 보존 및 육성에 관한 특별법령상 특별보존지구에서의 행위 허가를 반드시 취소하여야 하는 경우는? (19 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal19')">①</span>
+                            거짓이나 그 밖의 부정한 방법으로 허가를 받은 경우
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal19')">②</span> 허가사항을 위반한 경우
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal19')">③</span> 허가조건을 위반한 경우
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal19')">④</span>
+                            허가사항의 이행이 불가능한 경우
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal19" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal19')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 제13조 <br> (허가의 취소) 국가유산청장, 특별자치시장ㆍ특별자치도지사 또는 시장ㆍ군수ㆍ구청장은 제11조제1항부터 제4항까지에 따라 허가를 받은 자가 다음 각 호의 어느 하나에 해당하는 경우에는 허가를 취소할 수 있다. 다만, 제1호에 해당하는 경우에는 허가를 취소하여야 한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>20. 고도 보존 및 육성에 관한 특별법령상 주민지원사업에 관한 설명으로 옳은 것은? (20 기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal20')">①</span>
+                            주민지원사업으로서 소득증대사업을 시행할 수는 없다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal20')">②</span> 지정지구 안에 있는 국가 소유의 토지는 주민지원사업의 목적으로 매각하거나 양도할 수 없다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal20')">③</span>
+                                사업시행자는 지정지구 안에서 주민지원사업에 필요한 토지등의 취득에 관한 협의가 성립되지 아니하면 해당 토지등을 수용할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal20')">④</span>
+                            사업시행자는 주민지원사업으로 인하여 생활의 터전을 잃게 되는 자가 있으면 이주대책을 수립하여 시행하여야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal20" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal20')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 제17조 제2항 <br> ② 사업시행자는 제1항에 따른 협의가 성립되지 아니하면 지정지구 안에서 보존육성사업 및 주민지원사업에 필요한 토지등을 수용하거나 사용할 수 있다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>21. 고도 보존 및 육성에 관한 특별법령상 보존육성사업 등에 관한 설명으로 옳지 않은 것은? (18 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal21')">①</span>
+                            보존육성사업 및 주민지원사업을 시행하는 사업시행자는 필요하면 타인의 토지에 출입하거나 타인의 토지를 일시 사용할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal21')">②</span>
+                            사업시행자는 지정지구의 효율적인 관리를 위하여 필요하면 대통령령으로 정하는 지정지구 밖의 토지등을 수용할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal21')">③</span> 
+                            주민지원사업으로 설치되는 공공용 시설에 대하여는 「개발이익환수에 관한 법률」에 따른 개발부담금을 면제한다.    
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal21')">④</span>
+                            특별자치시장ㆍ특별자치도지사 또는 시장ㆍ군수ㆍ구청장은 주민지원사업에 지정지구내 주민을 우선 고용할 수 있는 방안을 강구하여야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal21" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal21')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 제17조 제3항 <br> ③ 사업시행자는 지정지구의 효율적인 관리를 위하여 필요하면 대통령령으로 정하는 지정지구 밖의 토지등을 협의하여 취득 또는 사용할 수 있다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>22. 고도 보존 및 육성에 관한 특별법령상 주민지원사업으로 명시되지 않은 것은? (15 기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal22')">①</span>
+                            지정지구 안의 토지 양도시 발생하는 소득에 대한 조세 감면
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal22')">②</span> 전통문화예술공방의 설치 및 지원 사업
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal22')">③</span> 마을도서관 건립 및 운영 사업
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal22')">④</span> 도로, 주차장, 상하수도 등 기반시설 개선사업
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal22" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal22')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 제17조의2 제1항 <br> (주민지원사업) ① 주민지원사업의 종류는 다음 각 호와 같다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>23. 고도 보존 및 육성에 관한 특별법령상 주민지원사업의 종류가 아닌 것은? (16 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal23')">①</span>
+                            소득증대사업 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal23')">②</span> 주택수리 등 주거환경 개선사업 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal23')">③</span> 치안강화사업
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal23')">④</span> 복리증진사업
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal23" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal23')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 제17조의2 제1항 <br> (주민지원사업) ① 주민지원사업의 종류는 다음 각 호와 같다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>24. 고도 보존 및 육성에 관한 특별법령상 주민지원사업이 아닌 것은? (17 기출)  </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal24')">①</span> 토지매수 및 보상 사업         
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal24')">②</span> 주택수리 등 주거환경 개선사업
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal24')">③</span> 전통문화예술공방의 설치 및 지원 사업
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal24')">④</span> 마을도서관의 건립 및 운영 사업
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal24" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal24')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 제17조의2 제1항 <br> (주민지원사업) ① 주민지원사업의 종류는 다음 각 호와 같다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>25. 고도 보존 및 육성에 관한 특별법령상 주민지원사업으로 규정하고 있지 않는 것은? (23 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal25')">①</span>
+                            산업단지 개발사업
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal25')">②</span> 기반시설 개선사업 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal25')">③</span> 주거환경 개선사업
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal25')">④</span>
+                            마을도서관의 건립 및 운영 사업
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal25" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal25')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 제17조의2 제1항 <br> (주민지원사업) ① 주민지원사업의 종류는 다음 각 호와 같다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>26. 고도 보존 및 육성에 관한 특별법령상 보존육성사업 등에 관한 설명으로 옳지 않은 것은? (15 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal26')">①</span>
+                            국가 및 지방자치단체의 장은 지정지구에 거주하는 주민의 재산권 보장을 위하여 필요한 행정적ㆍ재정적 지원방안을 강구하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal26')">②</span>
+                            시장ㆍ군수ㆍ구청장은 보존육성사업 및 주민지원사업에 지정지구 내 주민을 우선 고용할 수 있는 방안을 강구하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal26')">③</span> 지방자치단체의 장은 보존육성사업 및 주민지원사업의 사업시행자로 지정된 자에 대하여 재정적ㆍ행정적으로 지원할 수 있다
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal26')">④</span>
+                            지방자치단체의 장은 보존육성사업으로 인하여 주거용 건축물을 제공함에 따라 생활의 터전을 잃게 되는 자가 있으면 이주대책을 수립하여 시행하여야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal26" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal26')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 제18조 제1항 <br> (이주대책) ① 사업시행자는 보존육성사업으로 인하여 주거용 건축물을 제공함에 따라 생활의 터전을 잃게 되는 자가 있으면 대통령령으로 정하는 바에 따라 이주대책을 수립하여 시행하여야 한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>27. 고도 보존 및 육성에 관한 특별법령상 보존육성사업 및 주민지원사업에 관한 설명으로 옳은 것은? <br> (21 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal27')">①</span> 
+                            사업시행자는 지정지구의 효율적인 관리를 위하여 필요한 경우라도 지정지구 밖의 토지등을 협의하여 취득 또는 사용할 수 없다.    
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal27')">②</span> 
+                            사업시행자가 사업에 필요한 토지 등을 수용하는 경우, 사업시행자로 지정된 때에 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률에 따른 사업인정 및 사업인정의 고시가 있는 것으로 본다.    
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal27')">③</span> 
+                            지정지구 안에 토지를 소유한 자는 지정지구에서 제한된 행위의 허가를 받지 못한 경우에 그 토지에 대하여 매수청구를 할 수 있고 사업시행자는 그 토지를 매수하여야 한다.    
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal27')">④</span> 
+                            주민지원사업인 주거환경개선사업으로 설치되는 공용ㆍ공공용 시설에 대하여는 개발이익환수에 관한 법률에 따른 개발부담금을 면제한다.    
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal27" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal27')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 제19조의2 <br> (각종 부담금의 면제) 제17조의2에 따라 주민지원사업으로 설치되는 공용ㆍ공공용 시설 등 대통령령으로 정하는 시설에 대하여는 다음 각 호의 법률에서 정하는 바에 따라 해당 부담금을 면제한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>28. 고도 보존 및 육성에 관한 특별법령상 국가유산청장이 역사문화환경 특별보존지구에서 중앙심의위원회의 심의를 거치지 않고 허가할 수 있는 경미한 행위에 해당하지 않는 것은? (25 기출)</p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal28')">①</span>
+                            지구 지정 당시의 건축물을 층수의 변경 없이 바닥면적 합계의 10퍼센트를 초과하지 아니하는 범위에서 1회에 한정하여 증축하는 행위
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal28')">②</span>
+                            총330제곱미터를 초과하지 아니하는 범위에서 수목을 심는 행위
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal28')">③</span> 폭이 9미터인 도로를 확장하는 행위
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal28')">④</span> 병충해 방제 또는 수목의 생육을 위한 벌채
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal28" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal28')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 고도 보존 및 육성에 관한 특별법 시행령 제18조의2 <br> (역사문화환경 특별보존지구에서의 경미한 행위) 법 제11조제2항에 따라 국가유산청장이 중앙심의위원회의 심의를 거치지 않고 허가할 수 있는 경미한 행위는 다음 각 호의 어느 하나에 해당하는 행위로 한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>              
+            </div>
+        </div>
+        <!-- 좌우 이동 버튼 -->
+        <div style="display: flex; justify-content: space-between; margin-top: 40px;">
+            <button onclick="goToPrev()" style="
+                width: 80px;
+                height: 35px;
+                font-size: 15px;
+                padding: 6px 10px;
+                background-color: #e8e7e7;
+                border: 1px solid #e8e7e7; /* 배경색과 동일하게 */
+                border-radius: 6px;">
+                ← 홈
+            </button>
+        </div>
+        <!-- ✅ 저작권 문구
+            <div style="text-align: center; margin-top: 30px;">
+                <p style="font-size: 13px; color: #999;">
+                    ※ 이 콘텐츠는 저작권 보호를 받으며, 무단 복제·배포·인용을 금합니다.
+                </p>
+            </div> -->
+    </div>
+    </div>
+    <script>
+        function goToPrev() {
+            // 이전 페이지 링크로 이동
+            window.location.href = "index.html";  // ← 원하는 URL로 교체
+        }       
+    </script>
+
+</body>
+
+</html>
